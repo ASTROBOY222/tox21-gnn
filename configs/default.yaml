@@ -1,0 +1,34 @@
+experiment_name: "tox21_gnn_baseline"
+
+data:
+  root: "data/tox21"
+  batch_size: 64
+  num_workers: 4
+  train_ratio: 0.8
+  val_ratio: 0.1  # test = 0.1 (remaining)
+
+  rdkit_feat_dim: 5
+
+model:
+  type: "gin"
+  num_node_features: 17        # from PyG MoleculeNet Tox21 stats
+  num_edge_features: 0        # using PyG default; can extend later
+  hidden_dim: 128
+  dropout: 0.3
+  num_tasks: 12               # 12 Tox21 assays
+  model:
+  rdkit_feat_dim: 5    # must match RDKit_DIM
+
+
+training:
+  max_epochs: 40
+  lr: 0.0005
+  weight_decay: 0.0005
+  device: "cpu"  # or "cpu"
+  log_interval: 50
+  early_stopping_patience: 5
+  checkpoint_dir: "checkpoints"
+
+logging:
+  tensorboard_dir: "runs"
+  save_best_metric: "val_avg_roc_auc"
